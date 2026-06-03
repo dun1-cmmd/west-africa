@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🌍 West Africa Explorer | Empires • Culture • Travel Guide</title>
+    <meta name="description" content="Complete guide to West Africa: 16 countries, ancient empires (Ghana, Mali, Songhai), travel itineraries, visas, and school project resources.">
+    <meta name="keywords" content="West Africa travel, Ghana, Senegal, Mansa Musa, ECOWAS, Afrobeats, Cape Coast, Togo, Benin">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #fef9e8;
+            color: #2c2b28;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+            color: white;
+            padding: 48px 0 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "👑🥁🦁";
+            position: absolute;
+            bottom: 0;
+            right: 20px;
+            font-size: 80px;
+            opacity: 0.12;
+            pointer-events: none;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-top: 16px;
+        }
+
+        /* Navigation */
+        .main-nav {
+            background: #2c1a0e;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            padding: 12px 20px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: #e0d6c8;
+            padding: 10px 18px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: 40px;
+            transition: all 0.25s ease;
+        }
+
+        .nav-btn:hover {
+            background: #b96f30;
+            color: white;
+        }
+
+        .nav-btn.active {
+            background: #e09d32;
+            color: #2c1a0e;
+            font-weight: bold;
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+            padding: 48px 0;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 28px;
+            color: #8B4513;
+            border-left: 5px solid #e09d32;
+            padding-left: 20px;
+        }
+
+        h3 {
+            color: #a0522d;
+            margin: 16px 0 10px;
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 32px;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .filters select, .filters input {
+            padding: 12px 18px;
+            border: 1px solid #ddd;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            background: white;
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 28px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            transition: transform 0.25s, box-shadow 0.25s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 28px rgba(0,0,0,0.12);
+        }
+
+        .card-content {
+            padding: 22px;
+        }
+
+        .card h3 {
+            font-size: 1.35rem;
+            color: #8B4513;
+            margin-bottom: 6px;
+        }
+
+        .card .country {
+            color: #e09d32;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .card .risk {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .risk-low { background: #d4edda; color: #155724; }
+        .risk-mid { background: #fff3cd; color: #856404; }
+        .risk-high { background: #f8d7da; color: #721c24; }
+
+        .info-box {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+
+        .info-box ul, .visa-card ul {
+            padding-left: 24px;
+            margin: 12px 0;
+        }
+
+        .info-box li {
+            margin: 8px 0;
+        }
+
+        .visa-card {
+            background: #fef7e0;
+            border-left: 4px solid #e09d32;
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+
+        .health-notice {
+            background: #fff1f0;
+            border-left: 4px solid #dc3545;
+            padding: 22px;
+            border-radius: 16px;
+            margin-top: 24px;
+        }
+
+        .timeline-item {
+            background: #fef4e8;
+            padding: 16px 20px;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            border-left: 4px solid #e09d32;
+        }
+
+        .timeline-year {
+            font-weight: bold;
+            color: #8B4513;
+            font-size: 1.1rem;
+        }
+
+        .budget-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .budget-table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .budget-table td:first-child {
+            font-weight: bold;
+            width: 40%;
+        }
+
+        .phrase-card {
+            background: #f0e6d8;
+            display: inline-block;
+            padding: 10px 16px;
+            border-radius: 30px;
+            margin: 5px;
+            font-size: 0.9rem;
+        }
+
+        .inquiry-form {
+            background: white;
+            padding: 32px;
+            border-radius: 24px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .inquiry-form input, .inquiry-form select, .inquiry-form textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .inquiry-form button {
+            background: #8B4513;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 40px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .inquiry-form button:hover {
+            background: #e09d32;
+        }
+
+        .message {
+            margin-top: 20px;
+            padding: 14px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        footer {
+            background: #2c1a0e;
+            color: #aaa;
+            text-align: center;
+            padding: 32px 0;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 16px; }
+            header h1 { font-size: 1.8rem; }
+            .nav-btn { padding: 5px 12px; font-size: 0.75rem; }
+            h2 { font-size: 1.5rem; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <h1>🌍 West Africa Explorer</h1>
+        <p>Ancient Empires • Vibrant Cultures • Coastal Treasures • Modern Geopolitics</p>
+        <div class="badge">🏆 16 Countries | 🎓 School Project Ready | ✈️ Travel Guide</div>
+    </div>
+</header>
+
+<nav class="main-nav">
+    <div class="nav-container">
+        <button class="nav-btn active" data-section="destinations">🌍 All 16 Countries</button>
+        <button class="nav-btn" data-section="visa">🛂 Visas & Health</button>
+        <button class="nav-btn" data-section="packing">🧳 Packing & Phrases</button>
+        <button class="nav-btn" data-section="timeline">📜 History Timeline</button>
+        <button class="nav-btn" data-section="itinerary">🗺️ 2-Week Itinerary</button>
+        <button class="nav-btn" data-section="budget">💰 Budget & Citations</button>
+        <button class="nav-btn" data-section="inquiry">📝 Get Trip Quote</button>
+    </div>
+</nav>
+
+<main class="container">
+    <!-- 16 COUNTRIES SECTION -->
+    <section id="destinations-section" class="section active">
+        <h2>🏝️ All 16 West African Nations</h2>
+        <div class="filters">
+            <select id="safety-filter">
+                <option value="all">All Countries</option>
+                <option value="low">✅ Safe / Recommended</option>
+                <option value="mid">⚠️ Exercise Caution</option>
+                <option value="high">🚫 High Risk / Avoid</option>
+            </select>
+            <input type="text" id="country-search" placeholder="🔍 Search by name...">
+        </div>
+        <div id="countries-grid" class="grid"></div>
+        <div class="health-notice" style="margin-top: 30px; background: #e8f5e9;">
+            🌟 <strong>Top Picks for First-Time Visitors:</strong> Ghana, Senegal, Cabo Verde, Benin, Togo. These are the safest, most welcoming, and culturally rich entry points.
+        </div>
+    </section>
+
+    <!-- VISA SECTION -->
+    <section id="visa-section" class="section">
+        <h2>🛂 Visa Requirements & Medical</h2>
+        <div class="visa-card">
+            <h3>🇬🇭 Ghana</h3>
+            <p>Tourist visa required in advance for most nationalities. Apply via embassy portal. Cost ~$60-100 depending on nationality.</p>
+        </div>
+        <div class="visa-card">
+            <h3>🇸🇳 Senegal</h3>
+            <p>Visa-free for US, EU, Canada, UK (90 days). Check for other nationalities.</p>
+        </div>
+        <div class="visa-card">
+            <h3>🇹🇬 Togo & 🇧🇯 Benin</h3>
+            <p>e-Visa available online. Benin e-Visa processed in 48 hours. Togo: e-Visa recommended (avoid land border delays).</p>
+        </div>
+        <div class="visa-card">
+            <h3>🌍 Cabo Verde</h3>
+            <p>Pre-registration required online (EASE system) – simple and quick.</p>
+        </div>
+        <div class="health-notice">
+            <h3>💉 Mandatory Health (Yellow Fever)</h3>
+            <p><strong>⚠️ CRITICAL:</strong> Yellow Fever vaccine certificate is <u>required</u> for entry into all West African countries. Without it, you will be denied boarding or vaccinated at the border.</p>
+            <ul style="margin-top: 12px;">
+                <li>💊 Malaria prophylaxis (Malarone/Doxycycline) – essential for coastal regions</li>
+                <li>💧 Never drink tap water – stick to bottled water</li>
+                <li>💉 Recommended: Typhoid, Hepatitis A, Meningitis (for Sahel region)</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- PACKING & PHRASES -->
+    <section id="packing-section" class="section">
+        <h2>🧳 Packing Guide & Local Phrases</h2>
+        <div class="info-box">
+            <h3>🎒 Essential Packing List</h3>
+            <ul>
+                <li>✅ Yellow Fever Certificate (THE most important document)</li>
+                <li>✅ Lightweight linen/cotton clothing (very humid coastline)</li>
+                <li>✅ Modest attire – cover shoulders/knees for markets, castles, religious sites</li>
+                <li>✅ Sturdy walking sandals & sneakers</li>
+                <li>✅ Universal adapter (Type G for Ghana, Type C/E for others)</li>
+                <li>✅ High-DEET insect repellent & sunscreen</li>
+                <li>✅ Cash – credit cards rarely accepted outside major hotels</li>
+            </ul>
+        </div>
+        <div class="info-box">
+            <h3>🗣️ Essential Local Phrases</h3>
+            <div><span class="phrase-card">🇬🇭 Twi (Ghana): Akwaaba (Welcome)</span> <span class="phrase-card">Medaase (Thank you)</span> <span class="phrase-card">Eti sen? (How are you?)</span></div>
+            <div><span class="phrase-card">🇸🇳 Wolof (Senegal): Na nga def? (How are you?)</span> <span class="phrase-card">Jërëjëf (Thank you)</span> <span class="phrase-card">Teranga (Hospitality)</span></div>
+            <div><span class="phrase-card">🇫🇷 French (Togo/Benin): Bonjour / Merci</span> <span class="phrase-card">🇧🇯 Fon: Awanou (Good morning)</span></div>
+        </div>
+    </section>
+
+    <!-- HISTORY TIMELINE -->
+    <section id="timeline-section" class="section">
+        <h2>📜 West Africa: Historical Timeline</h2>
+        <div class="timeline-item"><span class="timeline-year">c. 300–1100 CE</span> – <strong>Ghana Empire (Wagadou):</strong> Wealth from gold-salt trade across Sahara.</div>
+        <div class="timeline-item"><span class="timeline-year">c. 1235–1670 CE</span> – <strong>Mali Empire:</strong> Founded by Sundiata Keita. Mansa Musa's legendary 1324 pilgrimage to Mecca – richest person in history.</div>
+        <div class="timeline-item"><span class="timeline-year">c. 1464–1591 CE</span> – <strong>Songhai Empire:</strong> Largest empire. Timbuktu became a global center of Islamic scholarship.</div>
+        <div class="timeline-item"><span class="timeline-year">15th–19th Century</span> – <strong>Transatlantic Slave Trade:</strong> European coastal forts (Elmina Castle, Gorée Island) – millions forcibly taken.</div>
+        <div class="timeline-item"><span class="timeline-year">1884–1885</span> – <strong>Berlin Conference:</strong> European powers carved up West Africa – French West Africa, British colonies.</div>
+        <div class="timeline-item"><span class="timeline-year">1957</span> – <strong>Ghana Independence:</strong> First sub-Saharan nation to break free – Kwame Nkrumah.</div>
+        <div class="timeline-item"><span class="timeline-year">1975</span> – <strong>ECOWAS formed:</strong> Economic integration, open borders, peacekeeping.</div>
+        <div class="timeline-item"><span class="timeline-year">2024–2026</span> – <strong>Modern Split:</strong> Mali, Burkina Faso, Niger withdraw from ECOWAS → form Alliance of Sahel States (AES).</div>
+        
+        <div class="info-box" style="margin-top: 24px;">
+            <h3>👑 Mansa Musa – Presentation Script (Slide 3)</h3>
+            <p>"Now, let's look at one of the most remarkable figures in global history: Mansa Musa, the 14th-century emperor of Mali. Historians widely consider him the wealthiest individual in human history, controlling vast gold fields that supplied half of the world's currency. In 1324, during his pilgrimage to Mecca, he traveled with tens of thousands carrying pure gold, gave away so much in Cairo that he caused massive inflation. More importantly, he brought back architects and scholars to build the famous mud-brick mosques and universities in Timbuktu, transforming Mali into a global capital of education and trade."</p>
+        </div>
+    </section>
+
+    <!-- 2-WEEK ITINERARY -->
+    <section id="itinerary-section" class="section">
+        <h2>🗺️ Ultimate 2-Week Coastal Itinerary</h2>
+        <div class="info-box">
+            <h3>🇬🇭 Week 1: Ghana (Culture & History)</h3>
+            <p><strong>Days 1-2 Accra:</strong> Jamestown lighthouse, Makola Market, Osu nightlife.<br>
+            <strong>Days 3-4 Cape Coast:</strong> Cape Coast Castle (slave trade history), Kakum National Park canopy walk.<br>
+            <strong>Day 5:</strong> Drive to Lomé, Togo.</p>
+        </div>
+        <div class="info-box">
+            <h3>🇹🇬🇧🇯 Week 2: Togo & Benin (Voodoo & Lagoons)</h3>
+            <p><strong>Days 6-7 Lomé, Togo:</strong> Akodessewa Fetish Market, Grand Marché.<br>
+            <strong>Days 8-10 Ouidah & Ganvié, Benin:</strong> Route des Esclaves, stilt village of Ganvié (Venice of Africa).<br>
+            <strong>Days 11-12 Cotonou:</strong> Dantokpa Market, fresh seafood.<br>
+            <strong>Days 13-14 Senegal Bonus:</strong> Fly to Dakar – Gorée Island, African Renaissance Monument, live mbalax music.</p>
+        </div>
+        <div class="visa-card">
+            <h3>✈️ Getting Around</h3>
+            <p>Regional flights (Accra → Lomé → Cotonou) or private taxis across land borders. Border crossings between Ghana/Togo/Benin are straightforward with e-Visas prepared in advance.</p>
+        </div>
+    </section>
+
+    <!-- BUDGET & CITATIONS -->
+    <section id="budget-section" class="section">
+        <h2>💰 Budget Breakdown & Academic Sources</h2>
+        <div class="info-box">
+            <h3>💵 Estimated 2-Week Trip Cost (Mid-Range / Person)</h3>
+            <table class="budget-table">
+                <tr><td>Flights & Regional Transport</td><td>$450 – $650</td></tr>
+                <tr><td>Accommodation (14 nights)</td><td>$700 – $1,100</td></tr>
+                <tr><td>Food & Drinks</td><td>$300 – $450</td></tr>
+                <tr><td>Activities & Guides</td><td>$200 – $300</td></tr>
+                <tr><td>Visas & Health (vaccines, eVisas)</td><td>$250 – $350</td></tr>
+                <tr style="font-weight:bold; background:#f0e6d8;"><td>Total (excl. international flights)</td><td>$1,900 – $2,850</td></tr>
+            </table>
+            <p style="margin-top: 12px;">* International flights from US/EU: $800–1,300 round-trip to Accra (return from Dakar).</p>
+        </div>
+        <div class="info-box">
+            <h3>📚 School Project – Bibliography Sources</h3>
+            <ul>
+                <li><strong>Book:</strong> "African Dominion: A New History of Empires in Early and Medieval West Africa" – Michael Gomez</li>
+                <li><strong>Documentary:</strong> "Africa's Great Civilizations" (PBS) – Henry Louis Gates Jr. (Episodes 2 & 3)</li>
+                <li><strong>Book:</strong> "The Door of No Return: The History of Cape Coast Castle" – William St. Clair</li>
+                <li><strong>Digital Archive:</strong> UNESCO Slave Route Project (official UN source)</li>
+                <li><strong>Report:</strong> "ECOWAS and the Sahelian Crisis" – International Crisis Group (for modern geopolitics)</li>
+                <li><strong>News:</strong> BBC Africa – Afrobeats & Nollywood global impact</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- INQUIRY FORM -->
+    <section id="inquiry-section" class="section">
+        <h2>📝 Request a Custom West Africa Trip Quote</h2>
+        <div class="inquiry-form">
+            <form id="inquiry-form">
+                <div class="form-group"><input type="text" id="inquiry-name" placeholder="Full Name" required></div>
+                <div class="form-group"><input type="email" id="inquiry-email" placeholder="Email Address" required></div>
+                <div class="form-group">
+                    <select id="inquiry-days">
+                        <option value="10">10 Days (Ghana + Togo)</option>
+                        <option value="14" selected>14 Days (Ghana + Benin + Togo)</option>
+                        <option value="21">21 Days (Ghana to Senegal overland)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <select id="inquiry-budget">
+                        <option value="budget">Budget ($1,500–2,500)</option>
+                        <option value="mid" selected>Mid-Range ($2,500–4,000)</option>
+                        <option value="luxury">Luxury ($6,000+)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <textarea id="inquiry-notes" placeholder="Special interests: history tours, beach time, music festivals, photography, school group..."></textarea>
+                </div>
+                <button type="submit">📧 Send to Trusted Tour Operators</button>
+            </form>
+            <div id="inquiry-message"></div>
+            <p style="font-size:0.8rem; margin-top:16px; text-align:center;">✅ We partner with local DMCs in Ghana, Senegal & Benin. Free custom itineraries. Response within 24h.</p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2026 West Africa Explorer — Travel Guide & Educational Resource</p>
+        <p>🌍 16 Countries | 400M+ People | Ancient Empires to Afrobeats</p>
+    </div>
+</footer>
+
+<script>
+    // Complete database of all 16 West African countries
+    const westAfricaCountries = [
+        { name: "Benin", risk: "low", highlights: "Ganvié stilt village, Ouidah slave route, Vodun temples", safetyNote: "Safe, culturally rich" },
+        { name: "Burkina Faso", risk: "high", highlights: "FESPACO film festival, ruins of Loropéni", safetyNote: "🚫 Travel discouraged - political instability" },
+        { name: "Cabo Verde", risk: "low", highlights: "Volcanic beaches, Morna music, Mindelo", safetyNote: "Very safe, stable democracy" },
+        { name: "Côte d'Ivoire", risk: "mid", highlights: "Abidjan 'Paris of West Africa', Basilica of Yamoussoukro", safetyNote: "Rapidly modernizing, exercise normal caution" },
+        { name: "The Gambia", risk: "low", highlights: "Birdwatching, River Gambia, Roots history", safetyNote: "Smiling Coast - very welcoming" },
+        { name: "Ghana", risk: "low", highlights: "Cape Coast Castle, Kakum National Park, Accra markets", safetyNote: "Top pick for first-timers, peaceful" },
+        { name: "Guinea", risk: "mid", highlights: "Fouta Djallon waterfalls, bauxite mines", safetyNote: "Poor infrastructure, politically unpredictable" },
+        { name: "Guinea-Bissau", risk: "mid", highlights: "Bijagós Archipelago, saltwater hippos", safetyNote: "Off the beaten path, rewarding" },
+        { name: "Liberia", risk: "mid", highlights: "Robertsport surf, Sapo National Park", safetyNote: "Emerging destination, recovering" },
+        { name: "Mali", risk: "high", highlights: "Timbuktu mosques, Djenné, Dogon Country", safetyNote: "🚫 High security threat - avoid travel" },
+        { name: "Mauritania", risk: "high", highlights: "Iron ore train, Chinguetti libraries", safetyNote: "Extreme desert, high caution" },
+        { name: "Niger", risk: "high", highlights: "Wodaabe festival, Air Mountains", safetyNote: "🚫 High risk - active conflict zones" },
+        { name: "Nigeria", risk: "mid", highlights: "Lagos nightlife, Nollywood, Afrobeats", safetyNote: "Mixed: Lagos safe, avoid northeast/delta" },
+        { name: "Senegal", risk: "low", highlights: "Gorée Island, Dakar art scene, Lake Retba", safetyNote: "Very safe, Teranga hospitality" },
+        { name: "Sierra Leone", risk: "low", highlights: "River Number Two Beach, Tiwai Island", safetyNote: "Peaceful, stunning coastlines" },
+        { name: "Togo", risk: "low", highlights: "Fetish Market, Kpalimé hiking, Lomé beaches", safetyNote: "Easy to travel, welcoming" }
+    ];
+
+    $(document).ready(function() {
+        // Navigation
+        $('.nav-btn').on('click', function() {
+            const sectionId = $(this).data('section');
+            $('.nav-btn').removeClass('active');
+            $(this).addClass('active');
+            $('.section').removeClass('active');
+            $(`#${sectionId}-section`).addClass('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Render countries with filters
+        function renderCountries() {
+            let safety = $('#safety-filter').val();
+            let search = $('#country-search').val().toLowerCase();
+            
+            let filtered = [...westAfricaCountries];
+            if (safety !== 'all') filtered = filtered.filter(c => c.risk === safety);
+            if (search) filtered = filtered.filter(c => c.name.toLowerCase().includes(search));
+            
+            if (filtered.length === 0) {
+                $('#countries-grid').html('<p style="text-align:center; padding:40px;">✨ No countries match your filters.</p>');
+                return;
+            }
+            
+            let html = '';
+            filtered.forEach(c => {
+                let riskClass = c.risk === 'low' ? 'risk-low' : (c.risk === 'mid' ? 'risk-mid' : 'risk-high');
+                let riskText = c.risk === 'low' ? '✅ Safe / Recommended' : (c.risk === 'mid' ? '⚠️ Exercise Caution' : '🚫 High Risk / Avoid Travel');
+                html += `
+                    <div class="card">
+                        <div class="card-content">
+                            <h3>${c.name}</h3>
+                            <div class="country">📍 West Africa</div>
+                            <span class="risk ${riskClass}">${riskText}</span>
+                            <p><strong>🌟 Highlights:</strong> ${c.highlights}</p>
+                            <p><strong>ℹ️ Safety:</strong> ${c.safetyNote}</p>
+                        </div>
+                    </div>
+                `;
+            });
+            $('#countries-grid').html(html);
+        }
+        
+        $('#safety-filter, #country-search').on('change keyup', renderCountries);
+        renderCountries();
+        
+        // Inquiry form submission
+        $('#inquiry-form').on('submit', function(e) {
+            e.preventDefault();
+            const name = $('#inquiry-name').val();
+            const email = $('#inquiry-email').val();
+            if (!name || !email) {
+                $('#inquiry-message').html('<div class="message" style="background:#f8d7da;color:#721c24;">❌ Please fill in name and email.</div>');
+                return;
+            }
+            $('#inquiry-message').html('<div class="message success">✅ Inquiry sent! A West Africa travel specialist will contact you within 24 hours with a custom itinerary and quote.</div>');
+            $('#inquiry-form')[0].reset();
+            setTimeout(() => $('#inquiry-message').html(''), 5000);
+        });
+    });
+</script>
+</body>
+</html>
